@@ -129,8 +129,8 @@ def homology_representation(G, gv, BR=ZZ, intersection_matrix=False, elms=None,
     # on the right cosets Hg. To get the left action on the left cosets on must
     # take the inverse of permutations given by FactorCosetAction. The matrices
     # in Ps then store this projection from group elements to cosets. 
-    G_gap = G.gap()
-    fs = [G_gap.FactorCosetAction(G.subgroup([ci]).gap())
+    G_gap = G._libgap_()
+    fs = [G_gap.FactorCosetAction(G.subgroup([ci])._libgap_())
                     for ci in gv]
     Ps = [matrix.zero(BR, ZZ(GO/nj), GO, sparse=True) for nj in ns]
     for i, gi in enumerate(G):
@@ -250,7 +250,8 @@ def homology_representation(G, gv, BR=ZZ, intersection_matrix=False, elms=None,
     if intersection_matrix:
         # Define the right inverse of R_cohom_2 using known theorem.
         # This diagonal corresponds to the fundamental cycle. 
-        RI_2_diag = matrix.diagonal(BR, (ndf*GO/2)*[1] + (ndf*GO/2)*[-1],
+        half_faces = ndf*GO // 2
+        RI_2_diag = matrix.diagonal(BR, half_faces*[1] + half_faces*[-1],
                                     sparse=True)
         # Calculate the IM
         # L_dict and R_dict give the behaviour of the map which restricts
